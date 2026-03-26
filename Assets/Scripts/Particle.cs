@@ -46,7 +46,6 @@ public class Particle : MonoBehaviour, IInteractable
 
     public void OnInteractExit(Jelly jelly)
     {
-        Debug.Log("Particle exit");
         jelly.pushed = false;
         collider.enabled = false;
     }

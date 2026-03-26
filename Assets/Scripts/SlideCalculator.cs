@@ -35,8 +35,6 @@ public class SlideCalculator : MonoBehaviour
         float percentage = 1 - (currentDistance / totalDistance);
         percentage = Mathf.Clamp01(percentage);
 
-        Debug.Log("Slider Percentage: " + percentage);
-
         slider.value = percentage;
     }
 }

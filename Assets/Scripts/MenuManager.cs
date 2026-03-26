@@ -72,7 +72,9 @@ public class MenuManager : MonoBehaviour
 
     public void ReTry()
     {
+        PauseGame(false);
         LevelManager.instance.LoadLevel();
+        losePopUp.SetActive(false);
     }
 
     public void Next()
@@ -89,11 +91,11 @@ public class MenuManager : MonoBehaviour
         victoryPopUp.SetActive(true);
     }
 
-    private void Restart()
+    public void Restart()
     {
-        //SendRotation?.Invoke(90f);
-        ttpButton.gameObject.SetActive(true);
-        PauseGame(true);
+        PauseGame(false);
+        victoryPopUp.SetActive(false);
+        LevelManager.instance.Restart();
     }
 
     public void StartGame()

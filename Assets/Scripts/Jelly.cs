@@ -7,7 +7,6 @@ using UnityEngine;
 
 public class Jelly : MonoBehaviour
 {
-    //[SerializeField] List<ICorner> turnPoints;
     UnityEngine.Vector3 velocity;    
     [SerializeField] Transform nextTurnPoint;
     TurnPoint.Direction facedDirection;
@@ -17,10 +16,6 @@ public class Jelly : MonoBehaviour
     [SerializeField] int feverDuration;
     [SerializeField] UnityEngine.Vector3 feverOffset;
     [SerializeField] UnityEngine.Vector3 feverForce;
-
-    //[SerializeField] float feverVelocity;
-    //[SerializeField] UnityEngine.Vector3 jellyDefaultRotation;
-    //[SerializeField] UnityEngine.Vector3 jellyDefaultPosition;
 
     [SerializeField] UnityEngine.Vector3 initialPosition;
 
@@ -77,7 +72,6 @@ public class Jelly : MonoBehaviour
     {        
         other.GetComponent<ICorner>()?.OnCornerInteracted(RotateJelly);
         other.gameObject.GetComponent<IInteractable>()?.OnInteractEnter(this);
-        Debug.Log("OnCollisionEnter");
     }
 
     private void OnTriggerExit(Collider other)
@@ -116,7 +110,6 @@ public class Jelly : MonoBehaviour
     //yarýn bakýlacak
     public void PushBack()
     {
-        Debug.Log("Pushback çalýþtý");
         rb.AddForce(pushForce * 25f, ForceMode.Impulse); //lerp ile dene
         StartCoroutine(RecoverPushBack());
     }

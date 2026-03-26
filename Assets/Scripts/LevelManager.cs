@@ -7,7 +7,7 @@ public class LevelManager : MonoBehaviour
 {
     [SerializeField] List<GameObject> levels;
     GameObject currentLevel;
-    public int currentLevelNum = 0;
+    public int currentLevelNum = 2;
 
     public Action OnLoad;
 
@@ -30,13 +30,16 @@ public class LevelManager : MonoBehaviour
 
     public void LoadLevel()
     {
+        Debug.Log("1" + currentLevelNum.ToString());
         if (PlayerPrefs.HasKey("level"))
         {
             currentLevelNum = PlayerPrefs.GetInt("level");
-            if(currentLevel != null)
-            {
-                Destroy(currentLevel);
-            }
+            Debug.Log("2");
+        }
+
+        if (currentLevel != null)
+        {
+            Destroy(currentLevel);
         }
         currentLevel = Instantiate(levels[currentLevelNum]);
         OnLoad?.Invoke();
@@ -51,12 +54,16 @@ public class LevelManager : MonoBehaviour
         }
         else
         {
+            currentLevelNum = 0;
+            PlayerPrefs.DeleteAll();
             MenuManager.instance.Victory();
         }
     }
 
     public void Restart()
     {
-
+        currentLevelNum = 0;
+        PlayerPrefs.DeleteAll();
+        LoadLevel();
     }
 }
